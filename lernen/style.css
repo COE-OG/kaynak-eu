@@ -1,0 +1,157 @@
+:root {
+    color-scheme: light dark;
+    --page: #fafbf9;
+    --ink: #172528;
+    --secondary: #475b5e;
+    --rule: #cdd9d7;
+    --accent: #00665e;
+    --focus: #0051a8;
+    font: 100%/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #10191c;
+        --ink: #eef5f5;
+        --secondary: #b7c8ca;
+        --rule: #385054;
+        --accent: #83e3d3;
+        --focus: #95cdff;
+    }
+}
+* { box-sizing: border-box }
+body {
+    margin: 0 auto;
+    max-width: 70rem;
+    padding-inline: clamp(1rem, 5vw, 3.5rem);
+    color: var(--ink);
+    background: var(--page);
+    overflow-wrap: anywhere;
+}
+a {
+    color: var(--accent);
+    text-decoration-thickness: .075em;
+    text-underline-offset: .2em;
+}
+a:hover { text-decoration-thickness: .13em }
+:focus-visible { outline: .18rem solid var(--focus); outline-offset: .22rem; border-radius: .2rem }
+:target { scroll-margin-block: 1.5rem }
+.skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.skip:focus { display: inline-block; margin-block: 1rem }
+header, footer, .brand, .languages, .links, .identity, .topic {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .3rem 1.25rem;
+}
+header, footer { justify-content: space-between; padding-block: 1.1rem }
+header { border-bottom: 1px solid var(--rule) }
+header a, footer a, .links a, .top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+.brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 720;
+    letter-spacing: -.045em;
+    gap: .65rem;
+}
+.brand span { color: var(--secondary); font-weight: 460; letter-spacing: -.025em }
+.languages, footer, .contents, .top { font-size: .9375rem }
+.languages a { text-decoration: none; color: var(--secondary) }
+.languages a[aria-current] {
+    font-weight: 650;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .38rem;
+}
+.languages a:hover, .brand:hover, .topic:hover h2 { text-decoration: underline }
+main { margin-block: clamp(2.5rem, 7vw, 5.25rem) 4rem }
+h1, h2, p { margin: 0 }
+h1, h2 { line-height: 1.15; text-wrap: balance }
+h1 { font-size: clamp(2.35rem, 6vw, 4rem); letter-spacing: -.05em; font-weight: 720 }
+h2 { font-size: clamp(1.34rem, 3vw, 1.62rem); letter-spacing: -.026em; font-weight: 660 }
+.identity { margin-bottom: clamp(2rem, 5vw, 3.75rem); gap: 1.5rem }
+img { border-radius: 22.5%; aspect-ratio: 1; height: auto }
+.identity img { width: clamp(5.5rem, 15vw, 7.5rem) }
+.edition { margin-top: .75rem; font-size: .9375rem; color: var(--secondary) }
+.topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0 clamp(2rem, 6vw, 5rem);
+}
+.topic {
+    display: block;
+    padding-block: 1.7rem 2.25rem;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+}
+.topic h2 { display: flex; justify-content: space-between; gap: .65rem; color: var(--ink) }
+.topic h2::after { content: "→" / ""; color: var(--accent); font-weight: 500 }
+.topic p { color: var(--secondary); margin-top: .8rem; font-size: 1.0625rem; line-height: 1.5 }
+.lead {
+    max-width: 43rem;
+    font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+    line-height: 1.45;
+    color: var(--secondary);
+    margin-block: 1rem 1.2rem;
+}
+.layout {
+    margin-top: 2.6rem;
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(12rem, 1fr);
+    gap: 2rem clamp(2rem, 7vw, 6rem);
+    align-items: start;
+}
+.contents { grid-column: 2; grid-row: 1; padding-top: .35rem }
+.contents p { font-weight: 650; margin-bottom: .65rem }
+.contents a { display: block; padding-block: .56rem; min-height: 2.75rem }
+.copy { grid-column: 1; grid-row: 1; font-size: 1.125rem }
+section { border-top: 1px solid var(--rule); padding-block: 2rem 2.5rem }
+section p { margin-top: .9rem }
+.links { margin-top: .8rem; gap: 0 1.4rem }
+footer { border-top: 1px solid var(--rule); padding-bottom: 2rem }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem }
+@media (max-width: 51rem) {
+    .layout { display: block; margin-top: 1.6rem }
+    .contents { margin-bottom: 1.6rem }
+    .contents p { margin-bottom: .15rem }
+    .languages { gap: .1rem 1rem }
+    header { padding-block: .65rem }
+}
+@media (forced-colors: active) {
+    a { text-decoration: underline }
+    .languages a[aria-current] { outline: 1px solid LinkText }
+}
+@media print {
+    :root {
+        color-scheme: light;
+        --ink: black;
+        --secondary: #222;
+        --accent: black;
+        --page: white;
+        --rule: #bbb;
+        font-size: 10.5pt;
+    }
+    body { padding: 0; max-width: none }
+    .skip, .languages, .contents, .top, footer nav, .topic h2::after { display: none }
+    main { margin: 1.5rem 0 }
+    .layout, .topics { display: block }
+    .identity img { width: 4rem }
+    h1 { font-size: 2rem }
+    h2 { break-after: avoid }
+    p { widows: 3; orphans: 3 }
+    section, .topic { padding-block: 1rem }
+    .topic, .links a { break-inside: avoid }
+    .links a { display: block; min-height: auto }
+    .links a[href^="https:"]::after { content: " (" attr(href) ")"; font-size: .9em }
+}
